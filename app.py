@@ -1,4 +1,6 @@
 import streamlit as st
+from dotenv import load_dotenv
+import os
 from langchain_huggingface import HuggingFaceEndpoint ,ChatHuggingFace
 from langchain_core.prompts import ChatPromptTemplate,MessagesPlaceholder
 from langchain_community.chat_message_histories import StreamlitChatMessageHistory
@@ -15,7 +17,8 @@ with st.sidebar:
     max_tokens = st.slider('max_tokens', min_value=1, max_value=1000, value=100)
 
 #initialize the chat model
-hugging_face_api_key ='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'
+load_dotenv()
+hugging_face_api_key = os.getenv('hugging_face_api_key')
 
 llm = HuggingFaceEndpoint(
     repo_id="EssentialAI/rnj-1-instruct",
